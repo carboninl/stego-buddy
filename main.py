@@ -1,6 +1,6 @@
 import argparse
 from stego_cli.stego import advanced_encode, advanced_decode
-from stego_cli.utilities import info
+from stego_cli.utilities import info, compare
 
 def main():
     # Create the top-level parser
@@ -23,13 +23,19 @@ def main():
     # python main.py decode 'output/out.bmp' -out 'output/secret.txt' -seed 123 
     parser_ad = subparsers.add_parser("decode", help="Decode from LSB(s) of pseudo-random sequence of pixels")
     parser_ad.add_argument("path", help="Path to input image")
+    parser_ad.add_argument("seed",type=int, help="uint32 used as seed for encoding.")
     parser_ad.add_argument("-out", type=str, default=None, help="Path location to save output text")
-    parser_ad.add_argument("-seed", type=int, default=None, help="uint32 used as seed for encoding. Random seed will be generated if not provided.")
 
     # --- 3. Info Command ---
-    # python main.py decode 'input/hills.bmp'
+    # python main.py info 'input/hills.bmp'
     parser_info = subparsers.add_parser("info", help="Get information about an image, and how many bytes can be encoded into it")
     parser_info.add_argument("path", help="Path to input image")
+
+    # --- 4. Compare Command ---
+    # python main.py compare 'input/hills.bmp' 'output/out.bmp'
+    parser_compare = subparsers.add_parser("compare", help="Compare the perceptual hashes of two images.")
+    parser_compare.add_argument("path1", help="Path to first image")
+    parser_compare.add_argument("path2", help="Path to second image")
 
     # Parse the arguments
     args = parser.parse_args()
@@ -50,6 +56,10 @@ def main():
         
     elif args.command == "info":
         info(path=args.path)
+
+    elif args.command == "compare":
+        compare(path1=args.path1, 
+                 path2=args.path2)
 
     else:
         # If no command is provided, print help
