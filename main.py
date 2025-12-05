@@ -15,7 +15,6 @@ def main():
     group = parser_ae.add_mutually_exclusive_group(required=True) 
     group.add_argument("-mesg_string", type=str, help="Message string to hide directly.")
     group.add_argument("-mesg_file", type=str, help="Path to text file containing message to hide.")
-    parser_ae.add_argument("-mesg_from_path", action='store_true', help="Path to text file containing message to hide")
     parser_ae.add_argument("-out", type=str, default=None, help="Path location to save output image")
     parser_ae.add_argument("-seed", type=int, default=None, help="uint32 used as seed for encoding. Random seed will be generated if not provided.")
     parser_ae.add_argument("-bitsPerChannel", type=int, default=1, help="Number of bits encoded per channel per pixel. Default to 1, can be 1-8; note that 8 means all image bits will be used for encoding.")
